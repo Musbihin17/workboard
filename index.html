@@ -313,7 +313,7 @@ const SCHEMA={
 };
 let cfg={url:'',key:''},db={Worklist:[],Todo:[],LinkPayroll:[],LinkART:[],Arsip:[],Program:[],Checklist:[]},view='Worklist',q='',fs='',size=20,page=1,mon=today().slice(0,7),yr=today().slice(0,4),pm=today().slice(5,7),sort={k:'deadline',d:1};
 /* URL Web App Apps Script (/exec) - ganti bila Anda membuat deployment baru */
-const APP_URL='https://script.google.com/macros/s/AKfycbwtJB3qiUuJ5Mh1ligESSefes2Fa9gv7Ns-Gt_xKBVuAUKBK_fSe8BcvZAXFrlVSyAH/exec';
+const APP_URL='https://script.google.com/macros/s/AKfycbwln51i7v0k5C3yFIvK4B3qXxVr0NOkUnkII7HzdapX7PCTPfe45AY44PuVpI0A8K6j/exec';
 try{cfg=JSON.parse(localStorage.getItem('wb_cfg'))||cfg}catch(e){}
 if(!cfg.url)cfg.url=APP_URL;
 const GAS=typeof google!=='undefined'&&google.script&&google.script.run;
