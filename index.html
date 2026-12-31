@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="locked">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>PayHR Board</title>
+<title>Dashboard Worklist & To-Do</title>
 <script>
 (function(){function show(m){var b=document.getElementById('jserr');if(!b){b=document.createElement('div');b.id='jserr';
  b.style.cssText='position:fixed;z-index:999;left:0;right:0;top:0;background:#b91c1c;color:#fff;padding:10px 16px;font-size:12px;font-family:monospace;white-space:pre-wrap';
@@ -146,6 +146,22 @@ aside{display:flex;flex-direction:column}aside>:not(canvas){position:relative;z-
  aside,.top,.bnav,#bAdd,.hero,.cards .si,.ct .cb,.tool,.foot,.ftr,.ab,#th th:last-child,#tb td:last-child,#net,#snet{display:none!important}
  main{margin-left:0!important}body{background:#fff;color:#000;display:block}.wrap{padding:0}.calp{box-shadow:none;padding:0}
  .ptitle{display:block;font-size:16px;font-weight:700;margin-bottom:8px;color:#0a2745}.tw{border:0;overflow:visible}.rk{min-width:0}}
+html.locked body{overflow:hidden}
+html.locked aside,html.locked main,html.locked .bnav{display:none!important}
+html.ro #bAdd,html.ro .ab{display:none!important}html.ro .ck{pointer-events:none;opacity:.55}
+.me i.ini::after{content:attr(data-i);display:grid;place-items:center;background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff;font-size:11px;font-weight:700;font-style:normal}
+#login{display:none;position:fixed;inset:0;z-index:100;place-items:center;padding:16px;overflow:auto;background:radial-gradient(1100px 700px at 18% 8%,#14477c,#0a2342 55%,#071a30)}
+html.locked #login{display:grid}
+#lnet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lf{position:relative;width:min(390px,100%);display:grid;gap:14px;padding:28px 26px 22px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;box-shadow:0 24px 70px #0009;backdrop-filter:blur(14px)}
+#lf h1{margin:0;text-align:center;font-size:22px}#lf .sub{margin:-8px 0 2px;text-align:center;color:#9fc3e6;font-size:12px}
+.lgl{width:96px;height:96px;margin:0 auto;background:var(--logo) center/contain no-repeat;animation:lgGlow 3s ease-in-out infinite}
+#lf label{color:#cfe0f3}#lf .in{width:100%;padding:12px 14px;font-size:16px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px}
+#lf .in::placeholder{color:#8fb0d0}#lf .in:focus{border-color:var(--sky);background:rgba(255,255,255,.14)}
+.pw{position:relative;display:block}.pw .in{padding-right:46px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#cfe0f3;font-size:16px;cursor:pointer;padding:6px 9px}
+#lf .rm{display:flex;align-items:center;gap:8px;font-weight:500}#lf .rm input{width:16px;height:16px;accent-color:var(--acc)}
+#lbtn{width:100%;padding:13px;font-size:15px}#lbtn:disabled{opacity:.7;cursor:wait}
+#lerr{min-height:18px;text-align:center;color:#fca5a5;font-size:12px}#lf small{text-align:center;color:#8fb0d0;font-size:11px}
 #bTheme{margin-left:auto}
 .lt{display:inline-flex}
 .lt span{display:inline-block;transform-origin:50% 100%;animation:ltHop 3.8s ease-in-out infinite,ltGlow 3.8s ease-in-out infinite;animation-delay:calc(var(--i)*.09s),calc(var(--i)*.09s)}
@@ -197,6 +213,17 @@ aside{display:flex;flex-direction:column}aside>:not(canvas){position:relative;z-
 </style>
 </head>
 <body>
+<div id="login"><canvas id="lnet" aria-hidden="true"></canvas>
+ <form id="lf" novalidate autocomplete="on">
+  <div class="lgl" role="img" aria-label="Logo PHR"></div>
+  <h1>WorkBoard</h1><p class="sub">Masuk dengan email kantor dan No. Pegawai</p>
+  <label>Email<input class="in" id="lem" type="email" name="email" autocomplete="username" inputmode="email" placeholder="nama@perusahaan.com"></label>
+  <label>No. Pegawai (6 angka)<span class="pw"><input class="in" id="lnp" type="password" name="nopeg" autocomplete="current-password" inputmode="numeric" maxlength="6" placeholder="••••••"><button type="button" id="lsh" aria-label="Tampilkan No. Pegawai">👁</button></span></label>
+  <label class="rm"><input type="checkbox" id="lrm"> Ingat saya selama 14 hari</label>
+  <button class="btn p" id="lbtn" type="submit">Masuk</button>
+  <div id="lerr" role="alert"></div>
+  <small>Khusus pegawai terdaftar. Lupa atau belum terdaftar? Hubungi admin.</small>
+ </form></div>
 <aside id="side">
   <canvas id="snet" aria-hidden="true"></canvas>
   <div class="logo"><i></i><span class="lt" role="img" aria-label="WorkBoard"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span><span style="--i:4">B</span><span style="--i:5">o</span><span style="--i:6">a</span><span style="--i:7">r</span><span style="--i:8">d</span></span></div>
@@ -217,6 +244,7 @@ aside{display:flex;flex-direction:column}aside>:not(canvas){position:relative;z-
     <button class="nav" id="bMini"><b>«</b>Kecilkan menu</button>
     <button class="nav" id="bCfg"><b>⚙</b>Koneksi Spreadsheet</button>
     <button class="nav" id="bExp"><b>⇩</b>Export CSV</button>
+    <button class="nav" id="bOut"><b>⏻</b>Keluar</button>
   </div>
   <div class="sfoot"><b>WorkBoard</b>Worklist · To-Do · Program Kerja<br>© <span id="yy">2026</span> Musbihin · Payroll Officer<br>Hak cipta dilindungi</div>
 </aside>
@@ -226,7 +254,7 @@ aside{display:flex;flex-direction:column}aside>:not(canvas){position:relative;z-
     <span class="pill demo" id="stat">Mode demo</span><span id="clk"></span>
     <button class="ic" id="bTheme" title="Mode gelap">◐</button>
     <button class="ic" id="bRef" title="Muat ulang">⟳</button>
-    <div class="me"><i role="img" aria-label="Foto profil Musbihin"><b></b></i><div><span>Musbihin</span><small>Payroll Officer</small></div></div>
+    <div class="me" id="me"><i id="av" role="img" aria-label="Foto profil"><b></b></i><div><span id="pn">Musbihin</span><small id="pj">Payroll Officer</small></div></div>
   </div>
   <div class="wrap">
     <div class="hero">
@@ -313,7 +341,7 @@ const SCHEMA={
 };
 let cfg={url:'',key:''},db={Worklist:[],Todo:[],LinkPayroll:[],LinkART:[],Arsip:[],Program:[],Checklist:[]},view='Worklist',q='',fs='',size=20,page=1,mon=today().slice(0,7),yr=today().slice(0,4),pm=today().slice(5,7),sort={k:'deadline',d:1};
 /* URL Web App Apps Script (/exec) - ganti bila Anda membuat deployment baru */
-const APP_URL='https://script.google.com/macros/s/AKfycbwln51i7v0k5C3yFIvK4B3qXxVr0NOkUnkII7HzdapX7PCTPfe45AY44PuVpI0A8K6j/exec';
+const APP_URL='https://script.google.com/macros/s/AKfycbwtJB3qiUuJ5Mh1ligESSefes2Fa9gv7Ns-Gt_xKBVuAUKBK_fSe8BcvZAXFrlVSyAH/exec';
 try{cfg=JSON.parse(localStorage.getItem('wb_cfg'))||cfg}catch(e){}
 if(!cfg.url)cfg.url=APP_URL;
 const GAS=typeof google!=='undefined'&&google.script&&google.script.run;
@@ -321,6 +349,23 @@ const live=()=>!!(GAS||cfg.url);
 const gas=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(new Error((e&&e.message)||e)))[fn](...a));
 
 /* ---------- data layer ---------- */
+let TOK='',ME=null,outBusy=false;
+const tokGet=()=>{try{return localStorage.getItem('wb_tok')||sessionStorage.getItem('wb_tok')||''}catch(e){return''}};
+function tokSet(t,rem){try{localStorage.removeItem('wb_tok');sessionStorage.removeItem('wb_tok');if(t)(rem?localStorage:sessionStorage).setItem('wb_tok',t)}catch(e){}}
+async function authCall(a,p){
+ if(GAS)return a==='login'?await gas('apiLogin',p.email,p.nopeg,!!p.remember):await gas(a==='me'?'apiMe':'apiLogout',p.tok);
+ const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:a,...p})});return await r.json()}
+const authErr=j=>{if(j&&j.auth)setTimeout(()=>doLogout('Sesi berakhir. Silakan masuk kembali.'),0);return new Error((j&&j.error)||'Gagal')};
+function fillProfile(u){const av=$('#av');$('#pn').textContent=u.nama;$('#pj').textContent=u.jabatan||u.role||'';$('#me').title=u.email||'';
+ av.classList.remove('ini');av.style.removeProperty('--pic');const f=String(u.foto||'');
+ if(f==='bawaan'){}
+ else if(f.startsWith('https://'))av.style.setProperty('--pic','url("'+f.split('"').join('')+'")');
+ else{av.classList.add('ini');av.dataset.i=String(u.nama||'?').trim().split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')}}
+function unlock(u){ME=u;const r=document.documentElement;r.classList.remove('locked');r.classList.toggle('ro',u.role==='viewer');fillProfile(u)}
+async function doLogout(msg){if(outBusy)return;outBusy=true;const t=TOK;TOK='';ME=null;tokSet('');
+ Object.keys(db).forEach(k=>{db[k]=[]});
+ document.documentElement.classList.add('locked');$('#lerr').textContent=msg||'';$('#lnp').value='';
+ try{if(live()&&t)await authCall('logout',{tok:t})}catch(e){}outBusy=false}
 let ckm='bulan';
 const VS={};
 function saveV(){VS[view]={fs,q,mon,yr,pm,size,sort}}
@@ -359,15 +404,15 @@ async function api(action,sheet,data){
   if(action==='update'){const i=L.findIndex(r=>r.id==data.id);if(i>=0)L[i]={...L[i],...data}}
   if(action==='delete')db[sheet]=L.filter(r=>r.id!=data.id);
   demoSave();return{ok:true}}
- if(GAS){const j=await gas('apiWrite',{action,sheet,data});if(!j.ok)throw new Error(j.error);return j}
- const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,action,sheet,data})});
- const j=await r.json();if(!j.ok)throw new Error(j.error);return j}
+ if(GAS){const j=await gas('apiWrite',{action,sheet,data,tok:TOK});if(!j.ok)throw authErr(j);return j}
+ const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,action,sheet,data,tok:TOK})});
+ const j=await r.json();if(!j.ok)throw authErr(j);return j}
 async function load(){
  setStat();
  if(!live()){db=demoLoad();return render()}
  try{for(const s of Object.keys(SCHEMA)){
-   const j=GAS?{ok:true,data:await gas('apiList',s)}:await(await fetch(`${cfg.url}?sheet=${s}&key=${encodeURIComponent(cfg.key)}`)).json();
-   if(!j.ok)throw new Error(j.error);db[s]=j.data.map(x=>({...x,selesai:x.selesai===true||x.selesai==='TRUE'||x.selesai==='true',diterima:x.diterima===true||x.diterima==='TRUE'||x.diterima==='true'}))}
+   const j=GAS?await gas('apiList',s,TOK):await(await fetch(`${cfg.url}?sheet=${s}&tok=${encodeURIComponent(TOK)}`)).json();
+   if(!j.ok)throw authErr(j);db[s]=j.data.map(x=>({...x,selesai:x.selesai===true||x.selesai==='TRUE'||x.selesai==='true',diterima:x.diterima===true||x.diterima==='TRUE'||x.diterima==='true'}))}
   setStat('ok')}catch(e){setStat('err');toast('Gagal memuat: '+e.message)}
  render()}
 function setStat(m){const e=$('#stat');e.className='pill'+(live()?(m==='err'?' err':''):' demo');e.textContent=!live()?'Mode demo':m==='err'?'Gagal terhubung':m==='ok'?'Spreadsheet terhubung':'Menghubungkan...'}
@@ -666,7 +711,28 @@ try{if(localStorage.getItem('wb_mini'))setMini(true)}catch(e){}
  function tick(){const d=new Date(),o=-d.getTimezoneOffset(),z=o===420?' WIB':o===480?' WITA':o===540?' WIT':'';
   e.textContent=D[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+z}
  tick();setInterval(tick,1000)})();
-load();
+/* login */
+$('#lsh').onclick=()=>{const i=$('#lnp');i.type=i.type==='password'?'text':'password'};
+try{const em=localStorage.getItem('wb_em');if(em)$('#lem').value=em}catch(e){}
+$('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#lem').value.trim(),np=$('#lnp').value.trim(),err=$('#lerr'),rem=$('#lrm').checked;err.textContent='';
+ if(!em||np.length!==6||![...np].every(c=>c>='0'&&c<='9'))return err.textContent='Masukkan email dan No. Pegawai 6 angka.';
+ const b=$('#lbtn');b.disabled=true;b.textContent='Memeriksa…';
+ try{const j=await authCall('login',{email:em,nopeg:np,remember:rem});
+  if(!j.ok){err.textContent=j.error||'Gagal masuk';return}
+  TOK=j.token;tokSet(TOK,rem);try{localStorage.setItem('wb_em',em)}catch(x){}
+  outBusy=false;unlock(j.user);await load()}
+ catch(x){err.textContent='Tidak dapat terhubung: '+x.message}
+ finally{b.disabled=false;b.textContent='Masuk';$('#lnp').value=''}};
+$('#bOut').onclick=()=>doLogout('');
+netFx($('#lnet'),{max:60,area:9000,link:120,al:.3});
+async function boot(){
+ if(!live()){$('#bOut').style.display='none';unlock({nama:'Musbihin',jabatan:'Payroll Officer',foto:'bawaan',role:'admin'});return load()}
+ TOK=tokGet();
+ if(TOK){try{const j=await authCall('me',{tok:TOK});if(j&&j.ok){unlock(j.user);return load()}}
+  catch(e){$('#lerr').textContent='Tidak dapat terhubung ke server. Periksa koneksi lalu muat ulang.'}
+  TOK='';tokSet('')}
+ try{$('#lem').focus()}catch(e){}}
+boot();
 </script>
 </body>
 </html>
